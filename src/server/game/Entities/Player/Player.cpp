@@ -25117,6 +25117,21 @@ void Player::SendInitialPacketsBeforeAddToMap()
 
 void Player::SendInitialPacketsAfterAddToMap()
 {
+    // Druids always have the achievements required by the Legion form customization options
+    if (GetClass() == CLASS_DRUID)
+    {
+        static constexpr uint32 DruidFormAchievements[] =
+        {
+            11851, 14653, 14654, 14655, 14664, 14665, 14666, 14667, 15227,
+            15228, 15230, 15231, 15235, 15236, 15237, 15238, 15312, 19451
+        };
+
+        for (uint32 achievementId : DruidFormAchievements)
+            if (!HasAchieved(achievementId))
+                if (AchievementEntry const* achievement = sAchievementStore.LookupEntry(achievementId))
+                    CompletedAchievement(achievement);
+    }
+
     UpdateVisibilityForPlayer();
 
     // Send map wide vignettes before UpdateZone, that will send zone wide vignettes
