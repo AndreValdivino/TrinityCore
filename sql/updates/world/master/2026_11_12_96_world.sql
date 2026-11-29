@@ -576,3 +576,14 @@ INSERT INTO `quest_request_items_locale` (`ID`, `locale`, `CompletionText`, `Ver
 DELETE FROM `quest_offer_reward_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14098);
 INSERT INTO `quest_offer_reward_locale` (`ID`, `locale`, `RewardText`, `VerifiedBuild`) VALUES
 (14098, 'ptBR', 'Bom trabalho, $n. Graças a você, muitos guilneanos viverão para contar a história.', 0);
+
+-- "O inferno se abriu sobre nós": PROGRESSO em ptBR (IDs 14093)
+-- ATENCAO: traducao propria (sem versao oficial disponivel)
+DELETE FROM `quest_request_items_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14093);
+INSERT INTO `quest_request_items_locale` (`ID`, `locale`, `CompletionText`, `VerifiedBuild`) VALUES
+(14093, 'ptBR', 'Os worgen foram eliminados?', 0);
+
+-- "O inferno se abriu sobre nós": CONCLUSAO em ptBR (IDs 14093)
+DELETE FROM `quest_offer_reward_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14093);
+INSERT INTO `quest_offer_reward_locale` (`ID`, `locale`, `RewardText`, `VerifiedBuild`) VALUES
+(14093, 'ptBR', 'Não adianta, $n! Eles não estão desistindo.', 0);
