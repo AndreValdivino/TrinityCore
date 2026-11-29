@@ -556,8 +556,7 @@ bool WorldSession::MeetsChrCustomizationReq(ChrCustomizationReqEntry const* req,
     if (race != RACE_NONE && !req->RaceMask.IsEmpty() && req->RaceMask != RACEMASK_ALL_v<int32, 2> && !req->RaceMask.HasRace(race))
         return false;
 
-    // While a character is loading its achievements are not loaded yet, so the requirement is assumed to be met
-    if (req->AchievementID && _player && !_player->HasAchieved(req->AchievementID))
+    if (req->AchievementID /*&& !HasAchieved(req->AchievementID)*/)
         return false;
 
     if (req->ItemModifiedAppearanceID && !GetCollectionMgr()->HasItemAppearance(req->ItemModifiedAppearanceID).first)
@@ -565,9 +564,10 @@ bool WorldSession::MeetsChrCustomizationReq(ChrCustomizationReqEntry const* req,
 
     if (req->QuestID)
     {
-        // While a character is loading the rewarded quests are not loaded yet,
-        // so the requirement cannot be evaluated and is assumed to be met
-        if (_player && !_player->IsQuestRewarded(req->QuestID))
+        if (!_player)
+            return false;
+
+        if (!_player->IsQuestRewarded(req->QuestID))
             return false;
     }
 

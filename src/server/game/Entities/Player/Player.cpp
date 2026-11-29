@@ -19834,38 +19834,6 @@ void Player::_LoadQuestStatusRewarded(PreparedQueryResult result)
         }
         while (result->NextRow());
     }
-
-    // Druids always have the hidden quests that unlock the Legion form customization options
-    if (GetClass() == CLASS_DRUID)
-    {
-        static constexpr uint32 DruidFormUnlockQuests[] =
-        {
-            78448, 78479, 78481, 78503, 78507, 78511, 78512, 78513, 78514, 78515, 78516,
-            78517, 78518, 78519, 78520, 78521, 78522, 78523, 78524, 78527, 78528, 92638
-        };
-
-        for (uint32 questId : DruidFormUnlockQuests)
-        {
-            if (!sObjectMgr->GetQuestTemplate(questId) || IsQuestRewarded(questId))
-                continue;
-
-            m_RewardedQuests.insert(questId);
-            SetQuestCompletedBit(questId, true);
-        }
-
-        // Appearances required by the cat and bear form customization options
-        static constexpr uint32 DruidFormAppearances[] =
-        {
-            76335, 76336, 76337, 76338, 76524, 77022, 77023, 77024,
-            96450, 96451, 96452, 96453, 96454, 96455, 96456, 96457, 96458, 96459, 96460, 96461,
-            96462, 96463, 96464, 96465, 96466, 96467, 96468, 96469, 96470, 96471, 96472, 96473,
-            96474, 96475, 96476, 96477, 96478, 96479, 96480, 96481, 96482, 96483, 96484, 96485,
-            96486, 96487, 96488, 96489
-        };
-
-        for (uint32 appearanceId : DruidFormAppearances)
-            GetSession()->GetCollectionMgr()->AddCustomizationAppearance(this, appearanceId);
-    }
 }
 
 void Player::_LoadDailyQuestStatus(PreparedQueryResult result)
@@ -25117,21 +25085,6 @@ void Player::SendInitialPacketsBeforeAddToMap()
 
 void Player::SendInitialPacketsAfterAddToMap()
 {
-    // Druids always have the achievements required by the Legion form customization options
-    if (GetClass() == CLASS_DRUID)
-    {
-        static constexpr uint32 DruidFormAchievements[] =
-        {
-            11851, 14653, 14654, 14655, 14664, 14665, 14666, 14667, 15227,
-            15228, 15230, 15231, 15235, 15236, 15237, 15238, 15312, 19451
-        };
-
-        for (uint32 achievementId : DruidFormAchievements)
-            if (!HasAchieved(achievementId))
-                if (AchievementEntry const* achievement = sAchievementStore.LookupEntry(achievementId))
-                    CompletedAchievement(achievement);
-    }
-
     UpdateVisibilityForPlayer();
 
     // Send map wide vignettes before UpdateZone, that will send zone wide vignettes
