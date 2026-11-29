@@ -545,3 +545,34 @@ INSERT INTO `quest_offer_reward_locale` (`ID`, `locale`, `RewardText`, `Verified
 DELETE FROM `quest_offer_reward_locale` WHERE `locale` = 'ptBR' AND `ID` IN (24473);
 INSERT INTO `quest_offer_reward_locale` (`ID`, `locale`, `RewardText`, `VerifiedBuild`) VALUES
 (24473, 'ptBR', 'Ahhh... e VOCÊ, o que quer? Não tá vendo que eu tô ocupada aqui! Deixa de ser mala, eu tô sem tempo.$B$BPera aí, tu tá dizendo o quê, guri? O Ioren te enviou pra me ajudar? E por que tu não falou logo?', 0);
+
+-- "Todos para fora!": CONCLUSAO em ptBR (IDs 14078)
+DELETE FROM `quest_offer_reward_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14078);
+INSERT INTO `quest_offer_reward_locale` (`ID`, `locale`, `RewardText`, `VerifiedBuild`) VALUES
+(14078, 'ptBR', 'Profundas marcas de garras cruzam o corpo do homem.', 0);
+
+-- "Algo errado": CONCLUSAO em ptBR (IDs 14091)
+DELETE FROM `quest_offer_reward_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14091);
+INSERT INTO `quest_offer_reward_locale` (`ID`, `locale`, `RewardText`, `VerifiedBuild`) VALUES
+(14091, 'ptBR', 'Você de novo? Parece que você não é daqueles que fogem do perigo. Muito bem.', 0);
+
+-- "Resgatar os suprimentos": PROGRESSO em ptBR (IDs 14094)
+DELETE FROM `quest_request_items_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14094);
+INSERT INTO `quest_request_items_locale` (`ID`, `locale`, `CompletionText`, `VerifiedBuild`) VALUES
+(14094, 'ptBR', 'Conseguiu resgatar os suprimentos, $n?', 0);
+
+-- "Resgatar os suprimentos": CONCLUSAO em ptBR (IDs 14094)
+DELETE FROM `quest_offer_reward_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14094);
+INSERT INTO `quest_offer_reward_locale` (`ID`, `locale`, `RewardText`, `VerifiedBuild`) VALUES
+(14094, 'ptBR', 'Excelente! Vou tomar providências para que estes caixotes sejam levados para um lugar seguro.', 0);
+
+-- "Evacue a Praça dos Mercadores": PROGRESSO em ptBR (IDs 14098)
+-- ATENCAO: traducao propria (sem versao oficial disponivel)
+DELETE FROM `quest_request_items_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14098);
+INSERT INTO `quest_request_items_locale` (`ID`, `locale`, `CompletionText`, `VerifiedBuild`) VALUES
+(14098, 'ptBR', 'Você conseguiu, $n?', 0);
+
+-- "Evacue a Praça dos Mercadores": CONCLUSAO em ptBR (IDs 14098)
+DELETE FROM `quest_offer_reward_locale` WHERE `locale` = 'ptBR' AND `ID` IN (14098);
+INSERT INTO `quest_offer_reward_locale` (`ID`, `locale`, `RewardText`, `VerifiedBuild`) VALUES
+(14098, 'ptBR', 'Bom trabalho, $n. Graças a você, muitos guilneanos viverão para contar a história.', 0);
