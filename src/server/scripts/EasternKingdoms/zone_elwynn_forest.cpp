@@ -1180,6 +1180,7 @@ struct npc_marshal_dughan : public ScriptedAI
 
     static void StartRide(Player* player)
     {
+        player->RemoveAurasByType(SPELL_AURA_MOD_SHAPESHIFT); // druids leave their form before mounting
         player->Mount(DISPLAYID_STORMWIND_CHARGER);
         player->SetClientControl(player, false); // o jogador nao conduz o cavalo
 
