@@ -1325,7 +1325,8 @@ void DB2Manager::IndexLoadedStores()
         _emoteTextSounds[EmotesTextSoundContainer::key_type(emoteTextSound->EmotesTextID, emoteTextSound->RaceID, emoteTextSound->SexID, emoteTextSound->ClassID)] = emoteTextSound;
 
     for (ExpectedStatEntry const* expectedStat : sExpectedStatStore)
-        _expectedStatsByLevel[std::make_pair(expectedStat->Lvl, expectedStat->ExpansionID)] = expectedStat;
+        if (expectedStat->ContentSetID == 0)
+            _expectedStatsByLevel[std::make_pair(expectedStat->Lvl, expectedStat->ExpansionID)] = expectedStat;
 
     for (FactionEntry const* faction : sFactionStore)
         if (faction->ParentFactionID)
