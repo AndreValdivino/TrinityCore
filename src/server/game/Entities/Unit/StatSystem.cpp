@@ -1131,7 +1131,8 @@ void Creature::CalculateMinMaxDamage(WeaponAttackType attType, bool normalized, 
         weaponMaxDamage = 0.0f;
     }
 
-    float attackPower      = GetTotalAttackPowerValue(attType, false);
+    // ExpectedStat dps already includes base attack power, only apply bonuses
+    float attackPower      = GetTotalAttackPowerValue(attType, false) - (attType == RANGED_ATTACK ? m_baseRangedAttackPower : m_baseAttackPower);
     float attackSpeedMulti = GetAPMultiplier(attType, normalized);
     float baseValue        = GetFlatModifierValue(unitMod, BASE_VALUE) + (attackPower / 3.5f) * variance;
     float basePct          = GetPctModifierValue(unitMod, BASE_PCT) * attackSpeedMulti;
