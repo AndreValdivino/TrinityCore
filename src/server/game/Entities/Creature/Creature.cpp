@@ -1636,8 +1636,8 @@ void Creature::UpdateLevelDependantStats()
     // damage
     float basedamage = GetBaseDamageForLevel(level);
 
-    float weaponBaseMinDamage = basedamage;
-    float weaponBaseMaxDamage = basedamage * 1.5f;
+    float weaponBaseMinDamage = basedamage * 0.75f;
+    float weaponBaseMaxDamage = basedamage * 1.25f;
 
     SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, weaponBaseMinDamage);
     SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, weaponBaseMaxDamage);
