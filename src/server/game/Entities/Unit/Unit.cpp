@@ -2544,7 +2544,7 @@ uint32 Unit::CalculateDamage(WeaponAttackType attType, bool normalized, bool add
     if (minDamage > maxDamage)
         std::swap(minDamage, maxDamage);
 
-    return urand(uint32(minDamage), uint32(maxDamage));
+    return urand(uint32(std::round(minDamage)), uint32(std::round(maxDamage)));
 }
 
 void Unit::SendMeleeAttackStart(Unit* victim)
