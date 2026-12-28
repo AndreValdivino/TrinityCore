@@ -1599,6 +1599,7 @@ class TC_GAME_API Unit : public WorldObject
         float GetWeaponDamageRange(WeaponAttackType attType, WeaponDamageRange type) const;
         void SetBaseWeaponDamage(WeaponAttackType attType, WeaponDamageRange damageRange, float value) { m_weaponDamage[attType][damageRange] = value; }
         virtual void CalculateMinMaxDamage(WeaponAttackType attType, bool normalized, bool addTotalPct, float& minDamage, float& maxDamage) const = 0;
+        std::pair<float, float> GetDamageRange(WeaponAttackType attType, bool normalized, bool addTotalPct) const;
         uint32 CalculateDamage(WeaponAttackType attType, bool normalized, bool addTotalPct) const;
         float GetAPMultiplier(WeaponAttackType attType, bool normalized) const;
 
@@ -1725,6 +1726,7 @@ class TC_GAME_API Unit : public WorldObject
         bool IsImmunedToAuraPeriodicTick(WorldObject const* caster, AuraEffect const* auraEffect) const;
 
         static bool IsDamageReducedByArmor(SpellSchoolMask damageSchoolMask, SpellInfo const* spellInfo = nullptr);
+        static float CalcArmorMitigation(Unit const* attacker, Unit const* victim, SpellInfo const* spellInfo, WeaponAttackType attackType = MAX_ATTACK, uint8 attackerLevel = 0);
         static uint32 CalcArmorReducedDamage(Unit const* attacker, Unit* victim, uint32 damage, SpellInfo const* spellInfo, WeaponAttackType attackType = MAX_ATTACK, uint8 attackerLevel = 0);
         static uint32 CalcSpellResistedDamage(Unit const* attacker, Unit* victim, uint32 damage, SpellSchoolMask schoolMask, SpellInfo const* spellInfo);
         static void CalcAbsorbResist(DamageInfo& damageInfo, Spell* spell = nullptr);

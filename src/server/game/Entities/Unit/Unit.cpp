@@ -1392,8 +1392,12 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
        return;
     }
 
-    uint32 damage = 0;
-    damage += CalculateDamage(damageInfo->AttackType, false, true);
+    // Damage bonuses and script hooks work with whole numbers, so keep the fraction aside until armor is applied
+    auto [minDamage, maxDamage] = GetDamageRange(damageInfo->AttackType, false, true);
+    float const rolledDamage = frand(minDamage, maxDamage);
+    uint32 damage = uint32(rolledDamage);
+    float const damageFraction = rolledDamage - float(damage);
+
     // Add melee damage bonus
     damage = MeleeDamageBonusDone(damageInfo->Target, damage, damageInfo->AttackType, DIRECT_DAMAGE, nullptr, nullptr, MECHANIC_NONE, SpellSchoolMask(damageInfo->DamageSchoolMask));
     damage = damageInfo->Target->MeleeDamageBonusTaken(this, damage, damageInfo->AttackType, DIRECT_DAMAGE, nullptr, SpellSchoolMask(damageInfo->DamageSchoolMask));
@@ -1404,7 +1408,8 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
     // Calculate armor reduction
     if (Unit::IsDamageReducedByArmor(SpellSchoolMask(damageInfo->DamageSchoolMask)))
     {
-        damageInfo->Damage = Unit::CalcArmorReducedDamage(damageInfo->Attacker, damageInfo->Target, damage, nullptr, damageInfo->AttackType);
+        float const mitigation = Unit::CalcArmorMitigation(damageInfo->Attacker, damageInfo->Target, nullptr, damageInfo->AttackType);
+        damageInfo->Damage = uint32((float(damage) + damageFraction) * (1.0f - mitigation));
         damageInfo->CleanDamage += damage - damageInfo->Damage;
     }
     else
@@ -1694,7 +1699,7 @@ void Unit::HandleEmoteCommand(Emote emoteId, Player* target /*=nullptr*/, Trinit
     return !spellInfo || !spellInfo->HasAttribute(SPELL_ATTR0_CU_IGNORE_ARMOR);
 }
 
-/*static*/ uint32 Unit::CalcArmorReducedDamage(Unit const* attacker, Unit* victim, uint32 damage, SpellInfo const* spellInfo, WeaponAttackType attackType /*= MAX_ATTACK*/, uint8 attackerLevel /*= 0*/)
+/*static*/ float Unit::CalcArmorMitigation(Unit const* attacker, Unit const* victim, SpellInfo const* spellInfo, WeaponAttackType attackType /*= MAX_ATTACK*/, uint8 attackerLevel /*= 0*/)
 {
     float armor = float(victim->GetArmor());
 
@@ -1752,7 +1757,7 @@ void Unit::HandleEmoteCommand(Emote emoteId, Player* target /*=nullptr*/, Trinit
     }
 
     if (G3D::fuzzyLe(armor, 0.0f))
-        return damage;
+        return 0.0f;
 
     Classes attackerClass = CLASS_NONE;
     Optional<float> attackerItemLevel;
@@ -1779,9 +1784,14 @@ void Unit::HandleEmoteCommand(Emote emoteId, Player* target /*=nullptr*/, Trinit
     }
 
     if (!(armor + armorConstant))
-        return damage;
+        return 0.0f;
 
-    float mitigation = std::min(armor / (armor + armorConstant), 0.85f);
+    return std::min(armor / (armor + armorConstant), 0.85f);
+}
+
+/*static*/ uint32 Unit::CalcArmorReducedDamage(Unit const* attacker, Unit* victim, uint32 damage, SpellInfo const* spellInfo, WeaponAttackType attackType /*= MAX_ATTACK*/, uint8 attackerLevel /*= 0*/)
+{
+    float const mitigation = CalcArmorMitigation(attacker, victim, spellInfo, attackType, attackerLevel);
     return uint32(std::max(damage * (1.0f - mitigation), 0.0f));
 }
 
@@ -2495,7 +2505,7 @@ MeleeHitOutcome Unit::RollMeleeOutcomeAgainst(Unit const* victim, WeaponAttackTy
     return MELEE_HIT_NORMAL;
 }
 
-uint32 Unit::CalculateDamage(WeaponAttackType attType, bool normalized, bool addTotalPct) const
+std::pair<float, float> Unit::GetDamageRange(WeaponAttackType attType, bool normalized, bool addTotalPct) const
 {
     float minDamage = 0.0f;
     float maxDamage = 0.0f;
@@ -2544,6 +2554,12 @@ uint32 Unit::CalculateDamage(WeaponAttackType attType, bool normalized, bool add
     if (minDamage > maxDamage)
         std::swap(minDamage, maxDamage);
 
+    return { minDamage, maxDamage };
+}
+
+uint32 Unit::CalculateDamage(WeaponAttackType attType, bool normalized, bool addTotalPct) const
+{
+    auto [minDamage, maxDamage] = GetDamageRange(attType, normalized, addTotalPct);
     return urand(uint32(std::round(minDamage)), uint32(std::round(maxDamage)));
 }
 
